@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+<title id="title">Ilustrasi kewaspadaan phishing</title><desc id="desc">Jendela pesan digital dengan tanda peringatan.</desc>
+<rect width="640" height="420" rx="28" fill="#0d2635"/><circle cx="530" cy="90" r="65" fill="#38d6c4" opacity=".12"/>
+<rect x="110" y="90" width="420" height="245" rx="18" fill="#173d4e" stroke="#38d6c4" stroke-width="3"/>
+<path d="M112 112h416" stroke="#38d6c4" stroke-width="2" opacity=".6"/><circle cx="140" cy="101" r="5" fill="#38d6c4"/><circle cx="160" cy="101" r="5" fill="#8aaeb8"/><circle cx="180" cy="101" r="5" fill="#8aaeb8"/>
+<rect x="145" y="145" width="210" height="18" rx="9" fill="#d9eef0" opacity=".9"/><rect x="145" y="178" width="285" height="10" rx="5" fill="#8aaeb8"/><rect x="145" y="198" width="245" height="10" rx="5" fill="#8aaeb8" opacity=".7"/>
+<path d="M440 160l55 96h-110z" fill="#38d6c4"/><path d="M440 190v30" stroke="#0d2635" stroke-width="9" stroke-linecap="round"/><circle cx="440" cy="239" r="5" fill="#0d2635"/>
+<text x="145" y="285" fill="#38d6c4" font-family="Arial" font-size="17" font-weight="700">CHECK BEFORE YOU CLICK</text>
+</svg>
