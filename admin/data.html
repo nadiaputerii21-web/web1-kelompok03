@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pengelolaan data peserta Cybersecurity Awareness 2027.">
+  <title>Data Peserta | CyberAware Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous" defer></script>
+  <script src="js/admin.js" defer></script>
+  <script src="js/data.js" defer></script>
+</head>
+<body class="admin-body">
+  <nav class="navbar navbar-expand-lg admin-navbar sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand fw-bold text-white" href="index.html"><span class="admin-brand-mark">CA</span> CyberAware <span class="admin-year">ADMIN</span></a>
+      <button class="navbar-toggler border-light" type="button" data-bs-toggle="collapse"
+        data-bs-target="#adminTopNav" aria-controls="adminTopNav" aria-expanded="false"
+        aria-label="Buka navigasi atas">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="adminTopNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Ringkasan</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="data.html">Data Peserta</a></li>
+          <li class="nav-item"><a class="nav-link" href="laporan.html">Laporan</a></li>
+          <li class="nav-item dropdown">
+            <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><span class="dropdown-item-text">Administrator</span></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="../index.html">Lihat Website</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><span class="badge rounded-pill text-bg-info">Admin aktif</span></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="admin-layout">
+    <aside class="offcanvas-lg offcanvas-start admin-sidebar" tabindex="-1" id="adminSidebar" aria-labelledby="adminSidebarLabel">
+      <div class="offcanvas-header d-lg-none">
+        <h2 class="offcanvas-title fs-5" id="adminSidebarLabel">Menu Dashboard</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Tutup menu"></button>
+      </div>
+      <div class="offcanvas-body d-block">
+        <p class="sidebar-caption">MENU UTAMA</p>
+        <nav class="nav flex-column gap-1" aria-label="Navigasi dashboard">
+          <a class="admin-side-link" href="index.html"><span aria-hidden="true">▦</span> Ringkasan</a>
+          <a class="admin-side-link active" href="data.html" aria-current="page"><span aria-hidden="true">♙</span> Data Peserta</a>
+          <a class="admin-side-link" href="laporan.html"><span aria-hidden="true">▤</span> Laporan</a>
+        </nav>
+        <div class="sidebar-help">
+          <span class="help-icon" aria-hidden="true">?</span>
+          <strong>Butuh bantuan?</strong>
+          <p>Hubungi tim pengelola kegiatan untuk bantuan administrasi.</p>
+          <a href="../kontak.html">Kontak penyelenggara</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+          <p class="admin-kicker mb-1">PARTICIPANT MANAGEMENT</p>
+          <h1 class="h3 fw-bold mb-1">Data Peserta</h1>
+          <p class="text-secondary mb-0">Kelola data pendaftaran dan status pembayaran peserta.</p>
+        </div>
+        <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#addParticipantModal">+ Tambah peserta</button>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-xl-4"><article class="card stat-card h-100"><div class="card-body"><p class="stat-label">Total peserta</p><p class="stat-number" id="totalParticipants">8</p><span class="stat-note">Data contoh pada tabel</span></div></article></div>
+        <div class="col-12 col-sm-6 col-xl-4"><article class="card stat-card h-100"><div class="card-body"><p class="stat-label">Sudah terverifikasi</p><p class="stat-number" id="verifiedParticipants">4</p><span class="stat-note">Status pembayaran lunas</span></div></article></div>
+        <div class="col-12 col-sm-6 col-xl-4"><article class="card stat-card h-100"><div class="card-body"><p class="stat-label">Menunggu pembayaran</p><p class="stat-number" id="pendingParticipants">4</p><span class="stat-note">Perlu tindak lanjut</span></div></article></div>
+      </div>
+
+      <section class="card admin-panel">
+        <div class="card-header bg-white border-0 pt-4 px-4">
+          <h2 class="h5 fw-bold mb-1">Daftar peserta</h2>
+          <p class="small text-secondary mb-0">Cari peserta atau saring berdasarkan status pembayaran.</p>
+        </div>
+        <div class="card-body px-4">
+          <div class="row g-2 mb-3">
+            <div class="col-12 col-md-7">
+              <label class="form-label" for="participantSearch">Pencarian peserta</label>
+              <input class="form-control" id="participantSearch" type="search" placeholder="Cari nama atau email...">
+            </div>
+            <div class="col-12 col-md-5">
+              <label class="form-label" for="paymentFilter">Status pembayaran</label>
+              <select class="form-select" id="paymentFilter">
+                <option value="all">Semua status</option>
+                <option value="Lunas">Lunas</option>
+                <option value="Menunggu">Menunggu</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle" id="participantTable">
+              <caption class="caption-top">Data peserta simulasi untuk demonstrasi dashboard. Ganti dengan data pendaftaran sebenarnya.</caption>
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">No.</th>
+                  <th scope="col">Nama peserta</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Kategori</th>
+                  <th scope="col">Pembayaran</th>
+                  <th scope="col" class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="participantRows">
+                <tr><th scope="row">1</th><td class="participant-name">Andi Pratama</td><td>andi@example.com</td><td>Mahasiswa</td><td><span class="badge text-bg-success">Lunas</span></td><td class="text-end"><button class="btn btn-sm btn-outline-primary detail-button" type="button" data-bs-toggle="modal" data-bs-target="#detailModal">Detail</button> <button class="btn btn-sm btn-outline-danger delete-button" type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">Hapus</button></td></tr>
+                <tr><th scope="row">2</th><td class="participant-name">Siti Rahma</td><td>siti@example.com</td><td>Mahasiswa</td><td><span class="badge text-bg-warning">Menunggu</span></td><td class="text-end"><button class="btn btn-sm btn-outline-primary detail-button" type="button" data-bs-toggle="modal" data-bs-target="#detailModal">Detail</button> <button class="btn btn-sm btn-outline-danger delete-button" type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">Hapus</button></td></tr>
+                <tr><th scope="row">3</th><td class="participant-name">Budi Santoso</td><td>budi@example.com</td><td>Umum</td><td><span class="badge text-bg-success">Lunas</span></td><td class="text-end"><button class="btn btn-sm btn-outline-primary detail-button" type="button" data-bs-toggle="modal" data-bs-target="#detailModal">Detail</button> <button class="btn btn-sm btn-outline-danger delete-button" type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">Hapus</button></td></tr>
+                <tr><th scope="row">4</th><td class="participant-name">Dewi Lestari</td><td>dewi@example.com</td><td>Pelajar</td><td><span class="badge text-bg-warning">Menunggu</span></td><td class="text-end"><button class="btn btn-sm btn-outline-primary detail-button" type="button" data-bs-toggle="modal" data-bs-target="#detailModal">Detail</button> <button class="btn btn-sm btn-outline-danger delete-button" type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">Hapus</button></td></tr>
+                <tr><th scope="row">5</th><td class="participant-name">Rizky Maulana</td><td>rizky@example.com</td><td>Mahasiswa</td><td><span class="badge text-bg-success">Lunas</span></td><td class="text-end"><button class="btn btn-sm btn-outline-primary detail-button" type="button" data-bs-toggle="modal" data-bs-target="#detailModal">Detail</button> <button class="btn btn-sm btn-outline-danger delete-button" type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">Hapus</button></td></tr>
+                <tr><th scope="row">6</th><td class="participant-name">Nadia Putri</td><td>nadia@example.com</td><td>Mahasiswa</td><td><span class="badge text-bg-warning">Menunggu</span></td><td class="text-end"><button class="btn btn-sm btn-outline-primary detail-button" type="button" data-bs-toggle="modal" data-bs-target="#detailModal">Detail</button> <button class="btn btn-sm btn-outline-danger delete-button" type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">Hapus</button></td></tr>
+                <tr><th scope="row">7</th><td class="participant-name">Fajar Hidayat</td><td>fajar@example.com</td><td>Umum</td><td><span class="badge text-bg-success">Lunas</span></td><td class="text-end"><button class="btn btn-sm btn-outline-primary detail-button" type="button" data-bs-toggle="modal" data-bs-target="#detailModal">Detail</button> <button class="btn btn-sm btn-outline-danger delete-button" type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">Hapus</button></td></tr>
+                <tr><th scope="row">8</th><td class="participant-name">Maya Anggraini</td><td>maya@example.com</td><td>Pelajar</td><td><span class="badge text-bg-warning">Menunggu</span></td><td class="text-end"><button class="btn btn-sm btn-outline-primary detail-button" type="button" data-bs-toggle="modal" data-bs-target="#detailModal">Detail</button> <button class="btn btn-sm btn-outline-danger delete-button" type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">Hapus</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small text-secondary mb-0" id="participantResultCount" aria-live="polite">Menampilkan 8 peserta.</p>
+        </div>
+      </section>
+      <footer class="admin-footer"><small>© 2027 Cybersecurity Awareness · Halaman administrasi</small></footer>
+    </main>
+  </div>
+
+  <div class="modal fade" id="addParticipantModal" tabindex="-1" aria-labelledby="addParticipantTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="addParticipantForm" novalidate>
+          <div class="modal-header"><h2 class="modal-title fs-5" id="addParticipantTitle">Tambah peserta</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+          <div class="modal-body">
+            <div class="alert alert-danger d-none" id="addFormError" role="alert">Periksa kembali data peserta yang dimasukkan.</div>
+            <div class="mb-3"><label class="form-label" for="newName">Nama lengkap</label><input class="form-control" id="newName" name="newName" type="text" minlength="3" maxlength="80" required></div>
+            <div class="mb-3"><label class="form-label" for="newEmail">Email</label><input class="form-control" id="newEmail" name="newEmail" type="email" maxlength="100" required></div>
+            <div class="mb-3"><label class="form-label" for="newCategory">Kategori</label><select class="form-select" id="newCategory" required><option value="">Pilih kategori</option><option>Mahasiswa</option><option>Pelajar</option><option>Umum</option></select></div>
+            <div><label class="form-label" for="newPayment">Status pembayaran</label><select class="form-select" id="newPayment" required><option value="Menunggu">Menunggu</option><option value="Lunas">Lunas</option></select></div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button><button type="submit" class="btn btn-primary">Simpan peserta</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title fs-5" id="detailTitle">Detail peserta</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+      <div class="modal-body" id="participantDetails">Pilih peserta untuk melihat detail.</div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button></div>
+    </div></div>
+  </div>
+
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title fs-5" id="deleteTitle">Hapus peserta?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+      <div class="modal-body">Apakah kamu yakin ingin menghapus <strong id="deleteParticipantName">peserta ini</strong> dari tabel contoh?</div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button><button type="button" class="btn btn-danger" id="confirmDelete">Hapus</button></div>
+    </div></div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast text-bg-success border-0" id="actionToast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex"><div class="toast-body" id="toastMessage">Perubahan berhasil.</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup notifikasi"></button></div>
+    </div>
+  </div>
+</body>
+</html>
