@@ -172,3 +172,12 @@ document.addEventListener("DOMContentLoaded", () => {
   updateNumbers();
   filterRows();
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const tableBody = document.getElementById("participantRows");
+  if (!tableBody || tableBody.dataset.kehadiranInit) return;
+  tableBody.dataset.kehadiranInit = "1";
+  tableBody.querySelectorAll("tr").forEach((row) => {
+    if (!row.dataset.kehadiran) row.dataset.kehadiran = "belum";
+  });
+});
