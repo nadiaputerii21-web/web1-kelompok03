@@ -59,3 +59,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector("form");
+  if (!form || form.dataset.focusBound) return;
+  form.dataset.focusBound = "1";
+  form.addEventListener("invalid", (e) => {
+    const firstInvalid = form.querySelector(":invalid");
+    if (firstInvalid && e.target === firstInvalid) {
+      firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, true);
+});
