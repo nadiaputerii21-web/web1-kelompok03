@@ -308,3 +308,11 @@ body { background: var(--admin-bg); color: var(--admin-ink); }
 @media (prefers-reduced-motion: no-preference) {
   .admin-sidebar .nav-link, .btn { transition: background-color .2s ease, color .2s ease, transform .2s ease; }
 }
+/* Fokus aksesibilitas */
+.admin-layout .btn:focus-visible,
+.admin-layout .nav-link:focus-visible,
+.admin-layout .form-control:focus-visible,
+.admin-layout .form-select:focus-visible {
+  outline: 2px solid #0d6efd;
+  outline-offset: 2px;
+}
