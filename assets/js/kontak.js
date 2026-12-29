@@ -28,7 +28,10 @@ document.addEventListener("DOMContentLoaded", () => {
       status.className = "form-message error";
       status.textContent = "Periksa kembali data yang ditandai. Pastikan semua kolom wajib sudah benar.";
       const firstInvalid = form.querySelector('[aria-invalid="true"]');
-      if (firstInvalid) firstInvalid.focus();
+      if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+        firstInvalid.focus({ preventScroll: true });
+      }
       return;
     }
 
