@@ -148,3 +148,104 @@
         const current = header.getAttribute("aria-sort") || "none";
         const direction = current === "ascending" ? "descending" : "ascending";
         table.querySelectorAll("thead th[aria-sort]").forEach(other => other.setAttribute("aria-sort", "none"));
+        header.setAttribute("aria-sort", direction);
+        const data = readData();
+        data.sort((a, b) => {
+          const result = String(a[key] ?? "").localeCompare(String(b[key] ?? ""), "id", { sensitivity: "base" });
+          return direction === "ascending" ? result : -result;
+        });
+        saveData(data);
+        renderTable();
+        header.setAttribute("aria-sort", direction);
+      });
+    });
+  }
+
+  function setupDataPage() {
+    const table = document.getElementById("participantTable");
+    if (!table) return;
+    renderTable();
+    setupSorting();
+    document.getElementById("searchParticipant")?.addEventListener("input", renderTable);
+    document.getElementById("paymentFilter")?.addEventListener("change", renderTable);
+
+    const form = document.getElementById("addParticipantForm");
+    form?.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.classList.add("was-validated");
+        document.getElementById("addFormAlert")?.classList.remove("d-none");
+        return;
+      }
+      document.getElementById("addFormAlert")?.classList.add("d-none");
+      const formData = new FormData(form);
+      const data = readData();
+      data.push({
+        id: Date.now(),
+        name: String(formData.get("name")).trim(),
+        email: String(formData.get("email")).trim(),
+        institution: String(formData.get("institution")).trim(),
+        category: String(formData.get("category")),
+        payment: String(formData.get("payment")),
+        attendance: "Belum hadir"
+      });
+      saveData(data); renderTable(); form.reset(); form.classList.remove("was-validated");
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("addParticipantModal")).hide();
+      showToast("Data pendaftar berhasil ditambahkan.");
+    });
+
+    let selectedId = null;
+    const detailModal = document.getElementById("detailModal");
+    const deleteModal = document.getElementById("deleteModal");
+
+    // event.relatedTarget mengambil tombol yang membuka modal.
+    detailModal?.addEventListener("show.bs.modal", event => {
+      const trigger = event.relatedTarget;
+      selectedId = Number(trigger?.dataset.id);
+      const participant = readData().find(p => p.id === selectedId);
+      if (!participant) return;
+      document.getElementById("detailName").textContent = participant.name;
+      document.getElementById("detailEmail").textContent = participant.email;
+      document.getElementById("detailInstitution").textContent = participant.institution;
+      document.getElementById("detailCategory").textContent = participant.category;
+      document.getElementById("detailPayment").value = participant.payment;
+      document.getElementById("detailAttendance").value = participant.attendance;
+    });
+
+    deleteModal?.addEventListener("show.bs.modal", event => {
+      const trigger = event.relatedTarget;
+      selectedId = Number(trigger?.dataset.id);
+      const participant = readData().find(p => p.id === selectedId);
+      document.getElementById("deleteName").textContent = participant ? participant.name : "";
+    });
+
+    document.getElementById("saveDetail")?.addEventListener("click", () => {
+      const data = readData();
+      const item = data.find(p => p.id === selectedId);
+      if (!item) return;
+      item.payment = document.getElementById("detailPayment").value;
+      item.attendance = document.getElementById("detailAttendance").value;
+      saveData(data); renderTable();
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("detailModal")).hide();
+      showToast("Status pendaftar berhasil diperbarui.");
+    });
+
+    document.getElementById("confirmDelete")?.addEventListener("click", () => {
+      const data = readData().filter(p => p.id !== selectedId);
+      saveData(data); renderTable();
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("deleteModal")).hide();
+      showToast("Data pendaftar berhasil dihapus.", "success");
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    applyTheme(readTheme());
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+    const data = readData();
+    updateSummary(data);
+    setupDataPage();
+  });
+})();
