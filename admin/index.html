@@ -164,3 +164,80 @@
                         </article>
                     </div>
                 </div>
+<div class="row g-3 mb-4">
+                    <div class="col-12 col-xl-8">
+                        <section class="card panel-card h-100" aria-labelledby="chartTitle">
+                            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div>
+                                    <h2 class="h5 mb-1" id="chartTitle">Ringkasan Status Peserta</h2>
+                                    <p class="small text-secondary mb-0">Perbandingan status pembayaran dan kehadiran dari data contoh.</p>
+                                </div>
+                                <span class="badge rounded-pill text-bg-light border">Grafik SVG</span>
+                            </div>
+                            <div class="card-body chart-wrap">
+                                <svg viewBox="0 0 620 245" role="img" aria-labelledby="chartSvgTitle chartSvgDesc" class="w-100 chart-svg">
+                                    <title id="chartSvgTitle">Grafik status pembayaran dan kehadiran peserta</title>
+                                    <desc id="chartSvgDesc">Grafik batang sederhana. Pembayaran lunas 4, belum lunas 4, sudah hadir 3, belum hadir 5 pada data awal.</desc>
+                                    <line x1="55" y1="195" x2="595" y2="195" stroke="currentColor" opacity=".25"/>
+                                    <line x1="55" y1="145" x2="595" y2="145" stroke="currentColor" opacity=".12" stroke-dasharray="4 5"/>
+                                    <line x1="55" y1="95" x2="595" y2="95" stroke="currentColor" opacity=".12" stroke-dasharray="4 5"/>
+                                    <line x1="55" y1="45" x2="595" y2="45" stroke="currentColor" opacity=".12" stroke-dasharray="4 5"/>
+                                    <g fill="#d946ef">
+                                        <rect x="95" y="95" width="55" height="100" rx="7"/>
+                                        <rect x="225" y="95" width="55" height="100" rx="7"/>
+                                        <rect x="355" y="120" width="55" height="75" rx="7"/>
+                                        <rect x="485" y="70" width="55" height="125" rx="7" fill="#9333ea"/>
+                                    </g>
+                                    <g fill="currentColor" font-size="13" text-anchor="middle">
+                                        <text x="122" y="215">Lunas</text>
+                                        <text x="252" y="215">Belum lunas</text>
+                                        <text x="382" y="215">Hadir</text>
+                                        <text x="512" y="215">Belum hadir</text>
+                                    </g>
+                                    <g fill="currentColor" font-size="13" text-anchor="middle" font-weight="700">
+                                        <text x="122" y="85">4</text>
+                                        <text x="252" y="85">4</text>
+                                        <text x="382" y="110">3</text>
+                                        <text x="512" y="60">5</text>
+                                    </g>
+                                </svg>
+                                <div class="chart-legend mt-2">
+                                    <span>
+                                        <i class="legend-dot"></i>Pembayaran / Hadir
+                                    </span>
+                                    <span>
+                                        <i class="legend-dot alt"></i>Belum hadir
+                                    </span>
+                                </div>
+                                <div class="table-responsive mt-3">
+                                    <table class="table table-sm mb-0">
+                                        <caption class="caption-top small text-secondary">Tabel alternatif data grafik awal</caption>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Kategori</th>
+                                                <th scope="col">Jumlah</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <th scope="row">Lunas</th>
+                                                <td>4</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Belum lunas</th>
+                                                <td>4</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Hadir</th>
+                                                <td>3</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Belum hadir</th>
+                                                <td>5</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
