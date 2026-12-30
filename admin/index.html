@@ -105,3 +105,237 @@
                     CyberAware 2027<br>Secure Your Digital World.
                 </div>
             </aside>
+            <main class="admin-main">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                    <div>
+                        <p class="text-uppercase small fw-bold text-primary mb-1">OVERVIEW</p>
+                        <h1 class="page-title h2 mb-1">Ringkasan Dashboard</h1>
+                        <p class="page-subtitle mb-0">Pantau pendaftaran dan perkembangan seminar CyberAware 2027.</p>
+                    </div>
+                    <a class="btn btn-primary" href="data.html">＋ Kelola Pendaftar</a>
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <article class="stat-card">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <div class="stat-label">Total Pendaftar</div>
+                                    <div class="stat-value" data-stat="total">8</div>
+                                    <div class="stat-foot">Seluruh kategori peserta</div>
+                                </div>
+                                <div class="stat-icon" aria-hidden="true">♙</div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <article class="stat-card">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <div class="stat-label">Pembayaran Lunas</div>
+                                    <div class="stat-value" data-stat="paid">4</div>
+                                    <div class="stat-foot">Status pembayaran</div>
+                                </div>
+                                <div class="stat-icon" aria-hidden="true">✓</div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <article class="stat-card">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <div class="stat-label">Sudah Hadir</div>
+                                    <div class="stat-value" data-stat="attended">3</div>
+                                    <div class="stat-foot">Kehadiran peserta</div>
+                                </div>
+                                <div class="stat-icon" aria-hidden="true">⌖</div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <article class="stat-card">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <div class="stat-label">Belum Lunas</div>
+                                    <div class="stat-value" data-stat="unpaid">4</div>
+                                    <div class="stat-foot">Perlu tindak lanjut</div>
+                                </div>
+                                <div class="stat-icon" aria-hidden="true">◷</div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+<div class="row g-3 mb-4">
+                    <div class="col-12 col-xl-8">
+                        <section class="card panel-card h-100" aria-labelledby="chartTitle">
+                            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div>
+                                    <h2 class="h5 mb-1" id="chartTitle">Ringkasan Status Peserta</h2>
+                                    <p class="small text-secondary mb-0">Perbandingan status pembayaran dan kehadiran dari data contoh.</p>
+                                </div>
+                                <span class="badge rounded-pill text-bg-light border">Grafik SVG</span>
+                            </div>
+                            <div class="card-body chart-wrap">
+                                <svg viewBox="0 0 620 245" role="img" aria-labelledby="chartSvgTitle chartSvgDesc" class="w-100 chart-svg">
+                                    <title id="chartSvgTitle">Grafik status pembayaran dan kehadiran peserta</title>
+                                    <desc id="chartSvgDesc">Grafik batang sederhana. Pembayaran lunas 4, belum lunas 4, sudah hadir 3, belum hadir 5 pada data awal.</desc>
+                                    <line x1="55" y1="195" x2="595" y2="195" stroke="currentColor" opacity=".25"/>
+                                    <line x1="55" y1="145" x2="595" y2="145" stroke="currentColor" opacity=".12" stroke-dasharray="4 5"/>
+                                    <line x1="55" y1="95" x2="595" y2="95" stroke="currentColor" opacity=".12" stroke-dasharray="4 5"/>
+                                    <line x1="55" y1="45" x2="595" y2="45" stroke="currentColor" opacity=".12" stroke-dasharray="4 5"/>
+                                    <g fill="#d946ef">
+                                        <rect x="95" y="95" width="55" height="100" rx="7"/>
+                                        <rect x="225" y="95" width="55" height="100" rx="7"/>
+                                        <rect x="355" y="120" width="55" height="75" rx="7"/>
+                                        <rect x="485" y="70" width="55" height="125" rx="7" fill="#9333ea"/>
+                                    </g>
+                                    <g fill="currentColor" font-size="13" text-anchor="middle">
+                                        <text x="122" y="215">Lunas</text>
+                                        <text x="252" y="215">Belum lunas</text>
+                                        <text x="382" y="215">Hadir</text>
+                                        <text x="512" y="215">Belum hadir</text>
+                                    </g>
+                                    <g fill="currentColor" font-size="13" text-anchor="middle" font-weight="700">
+                                        <text x="122" y="85">4</text>
+                                        <text x="252" y="85">4</text>
+                                        <text x="382" y="110">3</text>
+                                        <text x="512" y="60">5</text>
+                                    </g>
+                                </svg>
+                                <div class="chart-legend mt-2">
+                                    <span>
+                                        <i class="legend-dot"></i>Pembayaran / Hadir
+                                    </span>
+                                    <span>
+                                        <i class="legend-dot alt"></i>Belum hadir
+                                    </span>
+                                </div>
+                                <div class="table-responsive mt-3">
+                                    <table class="table table-sm mb-0">
+                                        <caption class="caption-top small text-secondary">Tabel alternatif data grafik awal</caption>
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Kategori</th>
+                                                <th scope="col">Jumlah</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <th scope="row">Lunas</th>
+                                                <td>4</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Belum lunas</th>
+                                                <td>4</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Hadir</th>
+                                                <td>3</td>
+                                            </tr>
+                                            <tr>
+                                                <th scope="row">Belum hadir</th>
+                                                <td>5</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+ <div class="col-12 col-xl-4">
+                        <section class="card panel-card h-100" aria-labelledby="activityTitle">
+                            <div class="card-header">
+                                <h2 class="h5 mb-0" id="activityTitle">Aktivitas Terbaru</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="activity-item">
+                                    <span class="activity-dot"></span>
+                                    <div>
+                                        <strong class="small">Data peserta diperbarui</strong>
+                                        <br>
+                                        <small>Perubahan status dapat dilakukan dari halaman Data Pendaftar.</small>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <span class="activity-dot"></span>
+                                    <div>
+                                        <strong class="small">Pendaftaran seminar dibuka</strong>
+                                        <br>
+                                        <small>Peserta dapat mengisi formulir pendaftaran.</small>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <span class="activity-dot"></span>
+                                    <div>
+                                        <strong class="small">Dashboard siap digunakan</strong>
+                                        <br>
+                                        <small>Data awal merupakan data simulasi.</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                <section class="card panel-card">
+                    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <h2 class="h5 mb-0">Pendaftar Terbaru</h2>
+                            <p class="small text-secondary mb-0">Cuplikan data peserta seminar.</p>
+                        </div>
+                        <a href="data.html" class="btn btn-sm btn-outline-primary">Lihat semua data</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <caption class="visually-hidden">Contoh pendaftar terbaru seminar CyberAware 2027</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nama</th>
+                                    <th scope="col">Instansi</th>
+                                    <th scope="col">Pembayaran</th>
+                                    <th scope="col">Kehadiran</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Alya Putri</td>
+                                    <td>UNISKA MAB</td>
+                                    <td>
+                                        <span class="badge rounded-pill badge-soft-success">Lunas</span>
+                                    </td>
+                                    <td>Hadir</td>
+                                </tr>
+                                <tr>
+                                    <td>Rizky Pratama</td>
+                                    <td>Poliban</td>
+                                    <td>
+                                        <span class="badge rounded-pill badge-soft-warning">Menunggu</span>
+                                    </td>
+                                    <td>Belum hadir</td>
+                                </tr>
+                                <tr>
+                                    <td>Nabila Zahra</td>
+                                    <td>SMAN 1 Banjarmasin</td>
+                                    <td>
+                                        <span class="badge rounded-pill badge-soft-success">Lunas</span>
+                                    </td>
+                                    <td>Hadir</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <div class="admin-footer d-flex flex-wrap justify-content-between gap-2">
+                    <span>© 2027 CyberAware Admin · Demonstrasi pengelolaan seminar</span>
+                    <span data-storage-status aria-live="polite">Penyimpanan lokal aktif</span>
+                </div>
+            </main>
+        </div>
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div id="adminToast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body" id="toastMessage">Berhasil.</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
