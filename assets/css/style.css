@@ -176,3 +176,39 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero-art { min-height: 340px; }
   .section-heading { align-items: start; flex-direction: column; }
 }
+@media (max-width: 768px) {
+  .container { width: min(var(--container),calc(100% - 36px)); }
+  .navbar { min-height: 68px; }
+  .nav-toggle { display: block; }
+  .nav-menu { position: absolute; top: 68px; right: 18px; left: 18px; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; border: 1px solid var(--line); background: #130e1a; box-shadow: var(--shadow); }
+  .nav-menu.is-open { display: flex; }
+  .nav-menu a { display: block; padding: 12px; font-size: .9rem; }
+  .nav-menu a[aria-current="page"]::after { display: none; }
+  .nav-menu .nav-cta { margin-top: 7px; text-align: center; }
+  .hero { padding: 60px 0 55px; }
+  .hero-grid, .split-panel, .event-layout, .contact-layout, .location-grid { grid-template-columns: 1fr; }
+  .hero-art { min-height: 300px; }
+  .hero-art img { max-width: 440px; }
+  .display-title { font-size: clamp(3.5rem,15vw,6.2rem); }
+  .section { padding: 65px 0; }
+  .stats-grid, .topic-grid, .value-grid, .speaker-grid { grid-template-columns: repeat(2,1fr); }
+  .cta-band { padding: 30px; }
+  .cta-band-inner, .footer-top, .footer-bottom { align-items: start; flex-direction: column; }
+}
+@media (max-width: 520px) {
+  .container { width: calc(100% - 28px); }
+  .stats-grid, .topic-grid, .value-grid, .speaker-grid, .form-grid { grid-template-columns: 1fr; }
+  .form-field.full { grid-column: auto; }
+  .hero-actions { align-items: stretch; flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+  .hero-meta { gap: 15px; }
+  .hero-art { min-height: 260px; }
+  .art-tag { font-size: .58rem; }
+  .cta-band { padding: 23px; }
+  .cta-band .btn { width: 100%; }
+  .form-card { padding: 21px; }
+  .footer-links { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
