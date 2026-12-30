@@ -12,7 +12,7 @@ CyberAware Conference 2027 merupakan website statis yang dibuat untuk memberikan
 
 ## 2. Tautan Website
 - **GitHub Repository:** [Masukkan link repository]
-- **GitHub Pages:** [Masukkan link website]
+- **GitHub Pages:** https://nadiaputerii21-web.github.io/web1-kelompok03/
 
 ## 3. Peta Halaman Websit
 ### Website Utama
