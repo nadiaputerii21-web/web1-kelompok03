@@ -45,3 +45,63 @@
                         >
                         ☀️ Mode terang
                     </button>
+                    <button class="btn btn-sm btn-outline-light position-relative" type="button" aria-label="Notifikasi, 2 pemberitahuan">
+                        ♧ <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">2</span>
+                    </button>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Admin</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <span class="dropdown-item-text small">Administrator CyberAware</span>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="laporan.html">Profil admin</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-sm btn-outline-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar" aria-label="Buka menu samping">☷</button>
+                </div>
+            </div>
+        </nav>
+        <div class="offcanvas offcanvas-start admin-offcanvas" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+            <div class="offcanvas-header">
+                <h2 class="offcanvas-title fs-5" id="mobileSidebarLabel">Menu Admin</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+            </div>
+            <div class="offcanvas-body p-0">{sidebar("dashboard")}</div>
+        </div>
+        <div class="admin-layout d-flex">
+            <aside class="admin-sidebar d-none d-lg-block py-3" aria-label="Navigasi samping">
+                <div class="sidebar-label">MENU UTAMA</div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html" aria-current="page">
+                            <span class="nav-icon" aria-hidden="true">▦</span>Ringkasan
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="data.html">
+                            <span class="nav-icon" aria-hidden="true">▤</span>Data Pendaftar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="laporan.html">
+                            <span class="nav-icon" aria-hidden="true">▥</span>Laporan
+                        </a>
+                    </li>
+                </ul>
+                <div class="sidebar-label">AKUN</div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="laporan.html">
+                            <span class="nav-icon" aria-hidden="true">◉</span>Profil Admin
+                        </a>
+                    </li>
+                </ul>
+                <div class="px-3 mt-4 small text-secondary">
+                    CyberAware 2027<br>Secure Your Digital World.
+                </div>
+            </aside>
