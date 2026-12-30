@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #0b0910;
+  --bg-soft: #130f1b;
+  --surface: #191321;
+  --surface-2: #21182d;
+  --text: #f7f2fb;
+  --muted: #b7aabd;
+  --purple: #a855f7;
+  --purple-bright: #d8a4ff;
+  --red: #e044d8;
+  --line: rgba(236, 213, 255, .15);
+  --container: 1160px;
+  --radius: 18px;
+  --shadow: 0 24px 70px rgba(0,0,0,.28);
+  --font-display: "Barlow Condensed", Impact, sans-serif;
+  --font-body: "DM Sans", Arial, sans-serif;
+}
