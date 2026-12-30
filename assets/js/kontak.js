@@ -43,3 +43,11 @@ document.addEventListener("DOMContentLoaded", () => {
     form.querySelectorAll(".field-error").forEach((node) => node.textContent = "");
   });
 });
+
+// Pastikan status formulir diumumkan ke pembaca layar
+document.addEventListener("DOMContentLoaded", () => {
+  const statusEl = document.getElementById("formStatus") || document.querySelector(".form-message");
+  if (statusEl && !statusEl.hasAttribute("aria-live")) {
+    statusEl.setAttribute("aria-live", "polite");
+  }
+});
